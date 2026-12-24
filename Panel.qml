@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "IptvModel.js" as Model
 
@@ -80,7 +81,7 @@ Panel {
     return ""
   }
 
-  readonly property color contentForeground: bar ? bar.foreground : Color.foreground
+  readonly property color contentForeground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
 
   onTabChanged: {
@@ -205,7 +206,7 @@ Panel {
             elide: Text.ElideRight
             textFormat: Text.PlainText
             text: root.syncing ? "syncing…" : (root.savingProvider ? "saving…" : root.statusLine)
-            color: Color.muted
+            color: Commons.Color.muted
             font.family: root.contentFontFamily
             font.pixelSize: Style.font.caption
           }
@@ -261,7 +262,7 @@ Panel {
           Text {
             textFormat: Text.PlainText
             text: "Group"
-            color: Color.muted
+            color: Commons.Color.muted
             font.family: root.contentFontFamily
             font.pixelSize: Style.font.caption
           }
@@ -283,7 +284,7 @@ Panel {
           wrapMode: Text.WordWrap
           textFormat: Text.PlainText
           text: root.emptyHint
-          color: Color.muted
+          color: Commons.Color.muted
           font.family: root.contentFontFamily
           font.pixelSize: Style.font.bodySmall
         }
@@ -344,7 +345,7 @@ Panel {
               wrapMode: Text.WordWrap
               textFormat: Text.PlainText
               text: root.lastError
-              color: Color.urgent
+              color: Commons.Color.urgent
               font.family: root.contentFontFamily
               font.pixelSize: Style.font.bodySmall
             }
@@ -431,7 +432,7 @@ Panel {
               wrapMode: Text.WordWrap
               textFormat: Text.PlainText
               text: "★ " + (service ? service.favorites.length : 0) + " favorites · Playback in external mpv · Password stays in the keyring"
-              color: Color.muted
+              color: Commons.Color.muted
               font.family: root.contentFontFamily
               font.pixelSize: Style.font.caption
             }
@@ -440,7 +441,7 @@ Panel {
               wrapMode: Text.WordWrap
               textFormat: Text.PlainText
               text: "Use only playlists and accounts you are authorized to access. This plugin does not provide streams. Unauthorized use is your responsibility."
-              color: Color.muted
+              color: Commons.Color.muted
               font.family: root.contentFontFamily
               font.pixelSize: Style.font.caption
             }
@@ -464,7 +465,7 @@ Panel {
           anchors.verticalCenter: parent.verticalCenter
           iconText: root.isFav("live", modelData.id) ? "★" : "☆"
           tooltipText: root.isFav("live", modelData.id) ? "Remove favorite" : "Add favorite"
-          foreground: root.isFav("live", modelData.id) ? Color.accent : root.contentForeground
+          foreground: root.isFav("live", modelData.id) ? Commons.Color.accent : root.contentForeground
           fontFamily: root.contentFontFamily
           onClicked: root.toggleFav("live", modelData)
         }
@@ -473,7 +474,7 @@ Panel {
           elide: Text.ElideRight
           textFormat: Text.PlainText
           text: modelData.name + (root.nowFor(modelData) ? " — " + root.nowFor(modelData) : "")
-          color: modelData.available === false ? Color.muted : root.contentForeground
+          color: modelData.available === false ? Commons.Color.muted : root.contentForeground
           font.family: root.contentFontFamily
           font.pixelSize: Style.font.body
           anchors.verticalCenter: parent.verticalCenter
@@ -483,7 +484,7 @@ Panel {
           elide: Text.ElideRight
           textFormat: Text.PlainText
           text: root.nextFor(modelData) ? "▸ " + root.nextFor(modelData) : ""
-          color: Color.muted
+          color: Commons.Color.muted
           font.family: root.contentFontFamily
           font.pixelSize: Style.font.caption
           anchors.verticalCenter: parent.verticalCenter
@@ -512,7 +513,7 @@ Panel {
           anchors.verticalCenter: parent.verticalCenter
           iconText: root.isFav("vod", modelData.id) ? "★" : "☆"
           tooltipText: root.isFav("vod", modelData.id) ? "Remove favorite" : "Add favorite"
-          foreground: root.isFav("vod", modelData.id) ? Color.accent : root.contentForeground
+          foreground: root.isFav("vod", modelData.id) ? Commons.Color.accent : root.contentForeground
           fontFamily: root.contentFontFamily
           onClicked: root.toggleFav("vod", modelData)
         }
@@ -522,7 +523,7 @@ Panel {
           elide: Text.ElideRight
           textFormat: Text.PlainText
           text: modelData.name
-          color: modelData.available === false ? Color.muted : root.contentForeground
+          color: modelData.available === false ? Commons.Color.muted : root.contentForeground
           font.family: root.contentFontFamily
           font.pixelSize: Style.font.body
           anchors.verticalCenter: parent.verticalCenter
@@ -560,7 +561,7 @@ Panel {
         Text {
           textFormat: Text.PlainText
           text: (modelData.now ? modelData.now + "  " : "—  ") + (modelData.next ? "▸ " + modelData.next : "")
-          color: Color.muted
+          color: Commons.Color.muted
           font.family: root.contentFontFamily
           font.pixelSize: Style.font.caption
           elide: Text.ElideRight
